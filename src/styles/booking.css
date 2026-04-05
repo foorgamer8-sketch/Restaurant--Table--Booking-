@@ -1,0 +1,299 @@
+/* ── Booking Wizard ── */
+.booking-page {
+  padding: var(--space-12) var(--space-6) var(--space-20);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ── Progress Steps ── */
+.wizard-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: var(--space-12);
+  padding: 0 var(--space-6);
+}
+
+.wizard-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.step-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  border: 2px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  transition: all var(--transition-base);
+  flex-shrink: 0;
+}
+
+.step-circle.active {
+  border-color: var(--accent-primary);
+  background: linear-gradient(135deg, var(--accent-primary), #c49530);
+  color: #0a0a0f;
+  box-shadow: var(--shadow-glow);
+}
+
+.step-circle.completed {
+  border-color: var(--success);
+  background: var(--success);
+  color: #0a0a0f;
+}
+
+.step-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition-base);
+  white-space: nowrap;
+}
+
+.step-label.active { color: var(--accent-primary); }
+.step-label.completed { color: var(--success); }
+
+.step-connector {
+  flex: 1;
+  height: 2px;
+  background: var(--border-color);
+  margin: 0 var(--space-3);
+  min-width: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-connector.completed {
+  background: var(--success);
+}
+
+/* ── Wizard Content ── */
+.wizard-content {
+  animation: wizardFade 0.4s ease forwards;
+}
+
+@keyframes wizardFade {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.wizard-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  backdrop-filter: blur(12px);
+}
+
+.wizard-card-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.wizard-card-subtitle {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-8);
+}
+
+/* ── Step 1: Date/Time/Guests ── */
+.booking-form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+/* ── Step 2: Floor Plan ── */
+.floor-plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.floor-plan-legend {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-dot.available { background: var(--success); }
+.legend-dot.occupied { background: var(--danger); opacity: 0.6; }
+.legend-dot.selected { background: var(--accent-primary); box-shadow: var(--shadow-glow); }
+.legend-dot.too-small { background: var(--text-muted); opacity: 0.4; }
+
+.floor-plan {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  position: relative;
+}
+
+.floor-plan::before {
+  content: 'FLOOR PLAN';
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-4);
+  font-size: var(--text-xs);
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.table-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-color);
+  background: var(--bg-secondary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  padding: var(--space-2);
+}
+
+.table-cell.round { border-radius: 50%; }
+.table-cell.rect { aspect-ratio: 1.4 / 1; border-radius: var(--radius-md); }
+
+.table-cell.available {
+  border-color: rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+.table-cell.available:hover {
+  border-color: var(--success);
+  background: rgba(52, 211, 153, 0.15);
+  transform: scale(1.05);
+  box-shadow: 0 0 16px rgba(52, 211, 153, 0.2);
+}
+
+.table-cell.occupied {
+  border-color: rgba(248, 113, 113, 0.3);
+  background: rgba(248, 113, 113, 0.08);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.table-cell.too-small {
+  border-color: var(--border-color);
+  background: var(--bg-secondary);
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.table-cell.selected {
+  border-color: var(--accent-primary);
+  background: var(--accent-subtle);
+  box-shadow: var(--shadow-glow);
+  transform: scale(1.05);
+}
+
+.table-label {
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.table-capacity {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.table-section-tag {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.table-status-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 10px;
+}
+
+.selected-table-info {
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  background: var(--accent-subtle);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.selected-table-info .icon {
+  font-size: 1.3rem;
+}
+
+/* ── Step 3: Customer Details ── */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+}
+
+.details-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+/* ── Wizard Navigation ── */
+.wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-8);
+  gap: var(--space-4);
+}
+
+.wizard-nav .spacer { flex: 1; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .booking-page { padding: var(--space-8) var(--space-4) var(--space-16); }
+  .booking-form-grid { grid-template-columns: 1fr; }
+  .details-grid { grid-template-columns: 1fr; }
+  .floor-plan { grid-template-columns: repeat(2, 1fr); }
+  .wizard-card { padding: var(--space-6); }
+
+  .step-label { display: none; }
+  .step-connector { min-width: 20px; }
+
+  .floor-plan-header { flex-direction: column; align-items: flex-start; }
+  .floor-plan-legend { flex-wrap: wrap; gap: var(--space-3); }
+}
